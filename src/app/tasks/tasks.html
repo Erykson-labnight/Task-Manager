@@ -1,0 +1,20 @@
+@if(addinTask){
+    <app-addtask [userId]="userId"  (cancel)="onCancelTask()"/>
+}
+<section id="tasks">
+    <header>
+        <h2>{{idName}}'s Tasks</h2>
+        <menu>
+            <button (click)="onAddStartTask()">
+                Add Task
+            </button>
+        </menu>
+    </header>
+    <ul>
+        @for (t of selectedUserTask; track t.id){
+            <li>
+                <app-task [taskI]="t"/>
+            </li>
+        }
+    </ul>
+</section>

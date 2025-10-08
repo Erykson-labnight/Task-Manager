@@ -1,0 +1,20 @@
+<app-header />
+<main>
+    <ul>
+        @for (u of users; track u.id){
+            <li>
+                <app-user 
+                    [user]="u"
+                    [selected]="u.id === selectedUserId"
+                    (select)="onSelectUser($event)"
+                />
+            </li>
+        }
+    </ul>
+    @if (selectedUser){
+        <app-tasks [userId]="selectedUser.id" [idName]="selectedUser.name"/>
+    }
+    @else {
+        <p id= "Fallback">"Select a User To See Their Tasks!"</p>
+    }
+</main>

@@ -1,0 +1,10 @@
+<app-card>
+    <article>
+        <h2>{{taskI.title}}</h2>
+        <time>{{taskI.dueDate | date:'fullDate'}}</time>
+        <p>{{taskI.summary}}</p>
+        <p class="actions">
+            <button (click)= "onCompleteTask()">Complete</button>
+        </p>
+    </article>
+</app-card>
